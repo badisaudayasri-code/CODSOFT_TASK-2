@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Foodie Restaurant</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+    </div>
+</nav>
+
+<section class="success-container">
+    <div class="success-card">
+        <div class="success-icon">✅</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you, {{ customer_name }}!</p>
+        <p>Your Order ID is: <strong>#{{ order_id }}</strong></p>
+        <h2>Total Amount: ₹{{ total }}</h2>
+        <p>Your order has been received.</p>
+        <a href="/menu" class="btn">Order More Food</a>
+        <a href="/" class="btn secondary-btn">Go Home</a>
+    </div>
+</section>
+
+</body>
+</html>
