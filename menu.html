@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Foodie Restaurant</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+    </div>
+</nav>
+
+<section class="container">
+    <h1>Our Food Menu</h1>
+
+    <div class="categories">
+        <a href="/menu?category=All">All</a>
+        <a href="/menu?category=Main%20Course">Main Course</a>
+        <a href="/menu?category=Pizza">Pizza</a>
+        <a href="/menu?category=Burger">Burger</a>
+        <a href="/menu?category=Drinks">Drinks</a>
+    </div>
+
+    <div class="food-container">
+        {% for item in items %}
+        <div class="food-card">
+            <div class="food-icon">🍽️</div>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.category }}</p>
+            <h3>₹{{ item.price }}</h3>
+            <a class="btn" href="{{ url_for('add_to_cart', item_id=item.id) }}">
+                Add to Cart
+            </a>
+        </div>
+        {% else %}
+        <p>No food items found.</p>
+        {% endfor %}
+    </div>
+
+    <a href="/cart" class="btn cart-link">View Cart</a>
+</section>
+
+<footer>
+    <p>© 2026 Foodie Restaurant</p>
+</footer>
+
+</body>
+</html>
